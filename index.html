@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>มีข้อความส่งถึงคุณ</title>
+
+    <!-- LINK PREVIEW (OPEN GRAPH / LINE / FACEBOOK / DISCORD) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="มีข้อความส่งถึงคุณ">
+    <meta property="og:description" content="อยากขอบคุณจากใจจริงสำหรับทุกคำอวยพรและความรู้สึกดีๆ">
+    <meta property="og:url" content="https://kennnn.pages.dev/">
+    
+    <!-- ใส่ URL รูปแบบเต็มสำหรับ Link Preview -->
+    <meta property="og:image" content="https://kennnn.pages.dev/cover.jpg">
+    <meta property="og:image:secure_url" content="https://kennnn.pages.dev/cover.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- TWITTER / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="มีข้อความส่งถึงคุณ">
+    <meta name="twitter:description" content="อยากขอบคุณจากใจจริงสำหรับทุกคำอวยพรและความรู้สึกดีๆ">
+    <meta name="twitter:image" content="https://kennnn.pages.dev/cover.jpg">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@300;400;500&family=Noto+Serif+KR:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- เอฟเฟกต์หัวใจเวกเตอร์พุ่งกระจาย -->
+    <div id="surprise-burst-layer"></div>
+
+    <!-- แผ่นกรองแสงสลับฉากภาพยนตร์ -->
+    <div id="cinematic-overlay" class="overlay-hidden"></div>
+
+    <!-- เลเยอร์นับถอยหลัง 3 2 1 -->
+    <div id="countdown-layer" class="countdown-hidden">
+        <div id="countdown-number">3</div>
+    </div>
+
+    <!-- SCENE 0: LOADING -->
+    <section id="scene-0" class="scene active">
+        <div class="loader-content">
+            <p class="loading-title">กำลังโหลด...</p>
+            <div id="loading-percent" class="loading-percent">0%</div>
+            <p id="loading-dots" class="loading-dots">&nbsp;</p>
+            <div id="fake-bubble" class="chat-bubble fake-bubble hidden">เน็ตบ้านพี่ใช่มั้ย</div>
+        </div>
+    </section>
+
+    <!-- SCENE 1: ENVELOPE (ซองจดหมาย) -->
+    <section id="scene-1" class="scene">
+        <div class="envelope-container">
+            <div class="envelope-wrapper" id="envelope-wrapper">
+                <svg class="exclamation-mark" id="exclamation" viewBox="0 0 24 24" width="24" height="24">
+                    <circle cx="12" cy="5" r="2" fill="#E98BA8"/>
+                    <path d="M12 9v8" stroke="#E98BA8" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                
+                <svg id="main-envelope-svg" viewBox="0 0 280 200" width="280" height="200">
+                    <defs>
+                        <filter id="soft-shadow" x="-10%" y="-10%" width="130%" height="130%">
+                            <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#6A5160" flood-opacity="0.06"/>
+                        </filter>
+                    </defs>
+                    <ellipse cx="140" cy="195" rx="120" ry="5" fill="#6A5160" opacity="0.08"/>
+                    <path d="M10 40h260v140H10z" fill="#FFF" rx="8" filter="url(#soft-shadow)"/>
+                    
+                    <g id="inner-letter-preview" opacity="0">
+                        <rect x="25" y="20" width="230" height="130" rx="4" fill="#FFF7FA"/>
+                        <line x1="45" y1="50" x2="160" y2="50" stroke="#FFD6E3" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="45" y1="70" x2="235" y2="70" stroke="#6A5160" stroke-width="1" opacity="0.2"/>
+                        <line x1="45" y1="90" x2="200" y2="90" stroke="#6A5160" stroke-width="1" opacity="0.2"/>
+                    </g>
+
+                    <path d="M10 40l130 75L270 40v140H10Z" fill="#FFD6E3" opacity="0.7"/>
+                    <path d="M10 180l130-80 130 80Z" fill="#FFD6E3"/>
+                    <path id="envelope-top-flap" d="M10 40l130 75L270 40Z" fill="#F7A8C4" style="transform-origin: 140px 40px; transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);"/>
+                    <circle id="wax-seal" cx="140" cy="112" r="14" fill="#E98BA8"/>
+                    <path id="wax-seal-heart" d="M140 117s-5-3-5-6a2.5 2.5 0 0 1 5 0 2.5 2.5 0 0 1 5 0c0 3-5 6-5 6z" fill="#FFF"/>
+                </svg>
+            </div>
+            
+            <h1 class="story-text">มีข้อความส่งถึง<br><span class="highlight-name" id="customer-name-placeholder">ครูกวิน</span></h1>
+            <button class="btn-premium" id="btn-open-envelope">เปิดอ่านการ์ดและดูให้จบ</button>
+        </div>
+    </section>
+
+    <!-- SCENE 2: QUESTION GAME (ฉากลูกเล่น ถาม-ตอบ แกล้งหยอก) -->
+    <section id="scene-2" class="scene">
+        <div class="interactive-card">
+            <div class="avatar-small">
+                <img src="images/1.png" alt="Sender" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'60\' height=\'60\' viewBox=\'0 0 24 24\' fill=\'%23F7A8C4\'><circle cx=\'12\' cy=\'8\' r=\'4\'/><path d=\'M12 14c-6.1 0-8 4-8 4v2h16v-2s-1.9-4-8-4z\'/></svg>';">
+            </div>
+
+            <div class="chat-container">
+                <div id="chat-bubble" class="chat-bubble">
+                    เดี๋ยวนะ!!
+                </div>
+            </div>
+
+            <div id="scene2-btn-group" class="btn-group hidden">
+                <button id="btn-yes" class="btn-premium">ใช่</button>
+                <button id="btn-no" class="btn-premium btn-secondary">ไม่ใช่</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCENE 3: GIFT OPENING (กล่องของขวัญขอบคุณ) -->
+    <section id="scene-3" class="scene">
+        <div id="age-blast-overlay" class="age-blast-hidden">
+            <div id="blast-number-text">THANK YOU</div>
+            <div id="blast-sub-caption">ขอบคุณพี่ๆมากๆนะครับ</div>
+        </div>
+
+        <div class="gift-container">
+            <div class="gift-wrapper" id="gift-wrapper">
+                <svg id="gift-svg" viewBox="0 0 200 240" width="240" height="280">
+                    <defs>
+                        <radialGradient id="gift-glow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#FFF" stop-opacity="1"/>
+                            <stop offset="40%" stop-color="#FFD6E3" stop-opacity="0.8"/>
+                            <stop offset="100%" stop-color="#E98BA8" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <ellipse cx="100" cy="225" rx="85" ry="9" fill="#6A5160" opacity="0.05"/>
+                    <circle cx="100" cy="130" r="80" fill="url(#gift-glow)" class="pulse-glow"/>
+                    
+                    <g id="gift-box-group" class="dynamic-float">
+                        <rect x="50" y="110" width="100" height="90" fill="#FFD6E3" rx="6"/>
+                        <rect x="42" y="95" width="116" height="22" fill="#F7A8C4" rx="4"/>
+                        <rect x="91" y="95" width="18" height="105" fill="#E98BA8"/>
+                        <rect x="50" y="145" width="100" height="18" fill="#E98BA8"/>
+                        <path d="M100 95 C80 65, 55 75, 88 95 Z" fill="#E98BA8"/>
+                        <path d="M100 95 C120 65, 145 75, 112 95 Z" fill="#E98BA8"/>
+                        <circle cx="100" cy="95" r="7" fill="#FFF"/>
+                        <path d="M35 80 L37 86 L43 88 L37 90 L35 96 L33 90 L27 88 L33 86 Z" fill="#F7A8C4" class="flicker-flame"/>
+                        <path d="M165 70 L167 76 L173 78 L167 80 L165 86 L163 80 L157 78 L163 76 Z" fill="#F7A8C4" class="flicker-flame"/>
+                    </g>
+                </svg>
+            </div>
+            
+            <h2 class="story-text" id="gift-instruction">สัมผัสกล่องของขวัญ เพื่อเปิดรับคำขอบคุณ...</h2>
+            <button id="btn-open-gift" class="btn-premium">เปิดความรู้สึกขอบคุณ</button>
+            <div id="star-transformation-space"></div>
+            <div id="particle-canvas"></div>
+        </div>
+    </section>
+
+    <!-- SCENE 4: THANK YOU CARD (การ์ดขอบคุณแบบเอาหมวกออกแล้ว) -->
+    <section id="scene-4" class="scene">
+        <div id="card-background-celebration"></div>
+
+        <div class="card-cinematic-space">
+            <div class="envelope-background-system" id="closing-envelope-mesh">
+                <svg viewBox="0 0 280 200" width="100%" height="100%">
+                    <rect x="10" y="40" width="260" height="140" fill="#FFF" rx="8" opacity="0.9"/>
+                    <path d="M10 40l130 75L270 40v140H10Z" fill="#FFD6E3" opacity="0.4"/>
+                    <path d="M10 180l130-80 130 80Z" fill="#FFD6E3" opacity="0.6"/>
+                </svg>
+            </div>
+
+            <div class="letter-card" id="birthday-card-paper">
+                <div class="card-inner-scroll">
+                    <div class="card-header-tag">THANK YOU SO MUCH</div>
+
+                    <div class="photo-frame-container">
+                        <div class="photo-emulsion-wrapper photo-popup-effect">
+                            <!-- ถอดหมวกเวกเตอร์ตรงนี้ออกเรียบร้อยแล้ว -->
+                            <div class="photo-emulsion-base">
+                                <img src="images/2.jpg" alt="รูปความทรงจำพิเศษ" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23FFD6E3\' stroke-width=\'1\'><rect x=\'3\' y=\'3\' width=\'18\' height=\'18\' rx=\'2\'/><circle cx=\'8.5\' cy=\'8.5\' r=\'1.5\'/><path d=\'M21 15l-5-5L5 21\'/></svg>';">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h2 class="card-title">ขอบคุณ <span id="card-user-name">ครูกวิน</span></h2>
+                    
+                    <div class="card-divider">
+                        <svg viewBox="0 0 100 10" width="60" height="6">
+                            <line x1="0" y1="5" x2="100" y2="5" stroke="#FFD6E3" stroke-width="1" stroke-dasharray="4 4"/>
+                        </svg>
+                    </div>
+
+                    <p class="card-message" id="card-custom-message">
+                        ขอบคุณสำหรับทุกคำอวยพร ทุกความปรารถนาดี และทุกรอยยิ้มที่มอบให้ในวันเกิดปีนี้นะ ดีใจมากที่มีทุกคนอยู่ในทุกช่วงเวลาสำคัญ ขอให้พรดีๆ ทั้งหมดนี้สะท้อนกลับไปหาทุกคนเช่นเดียวกันนะ
+                    </p>
+                </div>
+            </div>
+            
+            <button class="btn-premium close-btn-space" id="btn-close-experience">ปิดการ์ด</button>
+        </div>
+    </section>
+
+    <!-- SCENE 5: ENDING DISPLAY -->
+    <section id="scene-5" class="scene">
+        <div class="ending-wrapper">
+            <p class="ending-text-line" id="ending-message">ขอบคุณค้าบบบบ</p>
+            <button class="btn-premium btn-close-hidden" id="btn-close-webpage">ปิดหน้านี้</button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
